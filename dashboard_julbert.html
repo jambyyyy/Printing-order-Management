@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Julbert Printing Press Inc.</title>
+  <link rel="stylesheet" href="dashboard_julbert_styles.css" />
+  <link rel="stylesheet" href="dashboard_julbert_responsive.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="logo-section">
+        <div class="logo">
+          <img src="photos/logo.jpg" alt="LOGO" />
+        </div>
+        <h1 class="company-name">JULBERT PRINTING PRESS INC.</h1>
+      </div>
+
+      <div class="header-right">
+        <div class="location">
+          <span class="location-icon">📍</span>
+          <span>1st East Rosario, Tubod, Iligan City</span>
+        </div>
+
+        <div class="search-container">
+          <div class="search-box">
+            <input type="text" placeholder="Search products..." id="productSearch" />
+            <button type="button" onclick="searchProducts()">
+              <span>🔍</span>
+            </button>
+          </div>
+        </div>
+
+        <nav class="auth-buttons">
+          <button class="nav-item btn-cart" onclick="toggleCart()" id="cartBtn">
+            <span class="cart-icon">🛒</span>
+            <span>Cart</span>
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+          <button class="nav-item btn-account" onclick="openDashboard()">
+            <span>My Account</span>
+          </button>
+          <button class="nav-item btn-logout" onclick="logout()">
+            <span></span>
+            <span>Logout</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <nav class="product-nav">
+    <div class="container">
+      <div class="product-categories">
+        <div class="category-menu">
+          <div class="category-item">
+            <a href="#all-products" class="category-link active">All Products</a>
+          </div>
+          <div class="category-item">
+            <a href="#business-cards" class="category-link">Business Cards</a>
+            <div class="dropdown-menu"></div>
+          </div>
+          <div class="category-item">
+            <a href="#marketing" class="category-link">Marketing Materials</a>
+            <div class="dropdown-menu"></div>
+          </div>
+          <div class="category-item">
+            <a href="#signs-banners" class="category-link">Signs &amp; Banners</a>
+            <div class="dropdown-menu"></div>
+          </div>
+          <div class="category-item">
+            <a href="#invitations" class="category-link">Invitations</a>
+            <div class="dropdown-menu"></div>
+          </div>
+          <div class="category-item">
+            <a href="#stickers" class="category-link">Stickers &amp; Labels</a>
+            <div class="dropdown-menu"></div>
+          </div>
+          <div class="category-item">
+            <a href="#gifts" class="category-link">Gifts &amp; Decor</a>
+            <div class="dropdown-menu"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <aside class="cart-modal" id="cartModal" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Shopping Cart</h3>
+      <button onclick="toggleCart()" class="close-cart" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="empty-cart">
+        <p>Your cart is empty</p>
+        <p class="empty-cart-subtitle">Add some products to get started</p>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <button class="btn-checkout" onclick="checkout()">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <div class="dashboard-modal" id="dashboardModal">
+    <div class="dashboard-content">
+      <div class="dashboard-header">
+        <button class="dashboard-close" onclick="closeDashboard()">&times;</button>
+        <h2>Customer Profile</h2>
+        <div class="profile-summary">
+          <p><strong>Welcome, <span class="user-name">Guest</span>!</strong></p>
+          <p><strong>Email:</strong> <span class="user-email"></span></p>
+        </div>
+      </div>
+
+      <div class="orders-section">
+        <h3>Recent Orders</h3>
+        <div class="orders-container">
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th>Order No.</th>
+                <th>Order Date</th>
+                <th>Products</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Receipt</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-modal" id="receiptModal" style="display:none">
+    <div class="dashboard-content" style="max-width:720px">
+      <div class="dashboard-header">
+        <button class="dashboard-close" onclick="closeReceipt()">&times;</button>
+        <h2>Receipt</h2>
+          Please show the receipt when picking-up
+      </div>
+      <div id="receiptBody"></div>
+      <div class="orders-section" style="padding-top:12px">
+        <button class="nav-item btn-account" onclick="closeReceipt()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section id="products" class="page-section">
+      <div class="content">
+        <div class="products-grid">
+          <div id="dynamicProducts"></div>
+
+          <div class="product-card" data-category="postcards"
+               onclick="location.href='order_form.html?pid=1&product=Postcards&img=photos/Postcard1.jpg'">
+            <div class="product-image"><img src="photos/Postcard1.jpg" alt="Postcards" /></div>
+            <div class="product-info"><h3 class="product-title">Postcards</h3></div>
+          </div>
+
+          <div class="product-card" data-category="marketing"
+               onclick="location.href='order_form.html?pid=2&product=Flyers&img=photos/flyers.avif'">
+            <div class="product-image"><img src="photos/flyers.avif" alt="Flyers" /></div>
+            <div class="product-info"><h3 class="product-title">Flyers</h3></div>
+          </div>
+
+          <div class="product-card" data-category="marketing"
+               onclick="location.href='order_form.html?pid=3&product=Brochure&img=photos/Brochure.webp'">
+            <div class="product-image"><img src="photos/Brochure.webp" alt="Brochure" /></div>
+            <div class="product-info"><h3 class="product-title">Brochure</h3></div>
+          </div>
+
+          <div class="product-card" data-category="stickers"
+               onclick="location.href='order_form.html?pid=4&product=Stickers%20%26%20Labels&img=photos/sticker.png'">
+            <div class="product-image"><img src="photos/sticker.png" alt="Stickers" /></div>
+            <div class="product-info"><h3 class="product-title">Stickers</h3></div>
+          </div>
+
+          <div class="product-card" data-category="stickers"
+               onclick="location.href='order_form.html?pid=5&product=Roll%20Label&img=photos/roll_label.jpg'">
+            <div class="product-image"><img src="photos/roll_label.jpg" alt="Roll Label" /></div>
+            <div class="product-info"><h3 class="product-title">Roll Label</h3></div>
+          </div>
+
+          <div class="product-card" data-category="business-cards"
+               onclick="location.href='order_form.html?pid=6&product=Business%20Cards&img=photos/businesscard.webp'">
+            <div class="product-image"><img src="photos/businesscard.webp" alt="Business Cards" /></div>
+            <div class="product-info"><h3 class="product-title">Business Cards</h3></div>
+          </div>
+
+          <div class="product-card" data-category="signs-banners"
+               onclick="location.href='order_form.html?pid=7&product=Tarpaulin&img=photos/tarp.jpg'">
+            <div class="product-image"><img src="photos/tarp.jpg" alt="Tarpaulin" /></div>
+            <div class="product-info"><h3 class="product-title">Tarpaulin</h3></div>
+          </div>
+
+          <div class="product-card" data-category="invitations"
+               onclick="location.href='order_form.html?pid=8&product=Invitations&img=photos/weeding.jpg'">
+            <div class="product-image"><img src="photos/weeding.jpg" alt="Invitations" /></div>
+            <div class="product-info"><h3 class="product-title">Invitations</h3></div>
+          </div>
+
+          <div class="product-card" data-category="gifts"
+               onclick="location.href='order_form.html?pid=9&product=Calendar&img=photos/calendar.webp'">
+            <div class="product-image"><img src="photos/calendar.webp" alt="Calendar" /></div>
+            <div class="product-info"><h3 class="product-title">Calendar</h3></div>
+          </div>
+
+          <div class="product-card" data-category="marketing"
+               onclick="location.href='order_form.html?pid=10&product=Catalogs%20%26%20Booklets&img=photos/booklets-2.webp'">
+            <div class="product-image"><img src="photos/booklets-2.webp" alt="Booklets" /></div>
+            <div class="product-info"><h3 class="product-title">Booklets</h3></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="footer-logo-section">
+            <div class="footer-logo"><img src="photos/logo.jpg" alt="LOGO" /></div>
+            <div class="footer-company-info">
+              <h3>JULBERT PRINTING PRESS INC.</h3>
+              <p class="footer-description">
+                Your professional printing partner for over 30 years. We deliver quality printing solutions
+                with exceptional service and guaranteed satisfaction for all your business needs.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h4>Contact Information</h4>
+          <div class="contact-info">
+            <div class="contact-item"><span class="contact-icon">📍</span><span>1st East Rosario, Tubod, Iligan City</span></div>
+            <div class="contact-item"><span class="contact-icon">📞</span><span>(063) 221-5663</span></div>
+            <div class="contact-item"><span class="contact-icon">✉️</span><span>julbertpressiligan@gmail.com</span></div>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h4>Business Hours</h4>
+          <div class="business-hours">
+            <p><strong>Monday - Friday:</strong> 8:00 AM - 6:00 PM</p>
+            <p><strong>Saturday:</strong> 9:00 AM - 4:00 PM</p>
+            <p><strong>Sunday:</strong> Closed</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-content">
+          <p>&copy; 2025 Julbert Printing Press Inc. All rights reserved.</p>
+          <p>Trusted quality and service for over 30 years</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="dashboard_julbert.js" defer></script>
+  <script src="auth_client.js"></script>
+  <script src="dashboard_dynamic_products.js"></script>
+
+  <script>
+    addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+  </script>
+</body>
+</html>

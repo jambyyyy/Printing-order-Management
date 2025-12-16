@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Checkout — Julbert Printing Press Inc.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="julbert.css" />
+  <link rel="stylesheet" href="checkout.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <div class="logo-section">
+        <div class="logo"><img src="photos/logo.jpg" alt="logo" /></div>
+        <h1 class="company-name">JULBERT PRINTING PRESS INC.</h1>
+      </div>
+      <div class="header-right">
+        <div class="location">
+          <span class="location-icon">📍</span>
+          <span>1st East Rosario, Tubod, Iligan City</span>
+        </div>
+        <nav class="auth-buttons">
+          <a class="nav-item" href="dashboard_julbert.html">Back</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="content">
+      <section class="product-head">
+        <div class="media">
+          <img src="photos/logo.jpg" alt="Company Logo" />
+        </div>
+        <div class="titlebox">
+          <h2>Checkout</h2>
+          <p class="muted">Review your items, confirm and pay.</p>
+        </div>
+      </section>
+
+      <section class="form-grid">
+        <div class="card">
+          <h3>Your Order Items</h3>
+          <div id="orderList" class="order-list"></div>
+          
+          <div class="row">
+            <span>Product Cost</span>
+            <strong id="productCostCell">₱0.00</strong>
+          </div>
+
+          <div class="row">
+            <span>Rush Fee</span>
+            <strong id="rushFeeCell">₱0.00</strong>
+          </div>
+          <div class="row total">
+            <span>Total</span>
+            <strong id="totalCell">₱0.00</strong>
+          </div>
+        </div>
+
+        <aside class="card">
+          <h3>Delivery & Payment</h3>
+          <form id="checkoutForm" action="checkout_submit.php" method="post" enctype="multipart/form-data">
+            <div class="field">
+              <label for="paymentMethod">Payment Method</label>
+              <select id="paymentMethod" name="payment_method" required>
+                <option value="paypal">PayPal</option>
+              </select>
+            </div>
+
+            <div class="actions">
+              <button type="submit" class="btn btn-primary">Confirm Order</button>
+              <a href="dashboard_julbert.html" class="btn btn-secondary">Cancel</a>
+            </div>
+          </form>
+
+          <div id="paypalSection" class="paypal" hidden>
+            <h3>Pay with PayPal</h3>
+            <div id="paypal-button-container"></div>
+          </div>
+        </aside>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo-section">
+        <div class="footer-logo"><img src="photos/logo.jpg" alt="logo" /></div>
+        <div class="footer-company-info">
+          <h2>JULBERT PRINTING PRESS INC.</h2>
+          <div class="footer-contact-item"><span class="icon">📍</span><span>1st East Rosario, Tubod, Iligan City</span></div>
+          <div class="footer-contact-item"><span class="icon">📞</span><span>(063) 221-5663</span></div>
+          <div class="footer-contact-item"><span class="icon">✉️</span><span>julbertpressiligan@gmail.com</span></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-left">2025 Julbert Printing Press Inc. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+  <script src="checkout.js" defer></script>
+  <script>
+  addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+</script>
+</body>
+</html>

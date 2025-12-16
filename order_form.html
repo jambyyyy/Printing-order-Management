@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order</title>
+  <link rel="stylesheet" href="order_form.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand">
+        <img src="photos/logo.jpg" alt="Julbert Printing Logo" style="height:35px;width:auto;vertical-align:middle;margin-right:8px;">
+        JULBERT PRINTING PRESS INC.
+      </div>
+      <a class="back" href="dashboard_julbert.html">← Back to Products</a>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="product-head">
+      <div class="media">
+        <img id="productImage" src="" alt="" />
+      </div>
+      <div class="titlebox">
+        <h1 id="productTitle"></h1>
+      </div>
+    </section>
+
+    <section class="form-grid">
+      <form id="orderForm" class="card" method="post" action="dashboard_julbert.html" enctype="multipart/form-data">
+        <h2>Specifications</h2>
+
+        <input type="hidden" id="products_id" name="products_id">
+        <input type="hidden" name="product_name" id="product_name" value="">
+        <input type="hidden" name="base_price" id="base_price" value="0">
+        <input type="hidden" name="rush_fee" id="rush_fee" value="0">
+        <input type="hidden" name="total_amount" id="total_amount" value="0">
+
+        <div class="field">
+          <label for="stickerType">Type</label>
+          <select id="stickerType" name="sticker_type" required>
+            <option value="Circle Sticker" selected>Circle Sticker</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="size">Size</label>
+          <select id="size" name="size" required></select>
+        </div>
+
+        <div class="field">
+          <label for="materials">Material</label>
+          <select id="materials" name="materials" required></select>
+        </div>
+
+        <div class="field">
+          <label for="finishing">Finishing</label>
+          <select id="finishing" name="finishing" required></select>
+        </div>
+
+        <div class="field">
+          <label for="sides">Color / Sides</label>
+          <select id="sides" name="sides" required></select>
+        </div>
+
+        <div class="field">
+          <label for="quantity">Quantity</label>
+          <select id="quantity" name="quantity" required>
+            <option>50</option>
+            <option selected>100</option>
+            <option>250</option>
+            <option>500</option>
+            <option>1000</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="file_path">Upload Design</label>
+          <input id="file_path" name="file_path" type="file" accept=".pdf,.ai,.psd,.png,.jpg,.jpeg" required />
+        </div>
+
+        <div class="field inline">
+          <div>
+            <label for="rush">Rush Order?</label>
+            <select id="rush" name="rush">
+              <option value="no" selected>No</option>
+              <option value="yes">Yes</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="requested_date">Requested Date</label>
+            <input type="date" id="requested_date" name="requested_date" />
+            <small class="hint">Rush: 3 days Non-rush: 10 days</small>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">Add to Cart</button>
+          <a href="dashboard_julbert.html" class="btn ghost">Cancel</a>
+        </div>
+      </form>
+
+      <aside class="card">
+        <h2>Order Summary</h2>
+        <div class="summary">
+          <div class="row"><span>Base price</span><strong id="basePrice">₱0.00</strong></div>
+          <div id="optionLines"></div>
+          <div class="row"><span>Subtotal</span><strong id="subTotal">₱0.00</strong></div>
+          <div class="row"><span>Rush fee</span><strong id="rushFee">₱0.00</strong></div>
+          <div class="row total"><span>Total</span><strong id="grandTotal">₱0.00</strong></div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© 2025 Julbert Printing Press Inc.</div>
+  </footer>
+
+  <script src="order_form.js" defer></script>
+  <script src="order_specs_overlay.js" defer></script>
+  <script src="order_form_image_fix.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+[18-Oct-2025 14:14:03 Asia/Manila] PHP Fatal error:  Uncaught mysqli_sql_exception: MySQL server has gone away in C:\xampp\htdocs\jj\checkout_submit.php:57
+Stack trace:
+#0 C:\xampp\htdocs\jj\checkout_submit.php(57): mysqli_stmt->execute()
+#1 {main}
+  thrown in C:\xampp\htdocs\jj\checkout_submit.php on line 57
+[18-Oct-2025 08:16:11 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\xampp\htdocs\jj\config.php:7
+Stack trace:
+#0 C:\xampp\htdocs\jj\config.php(7): mysqli->__construct('localhost', 'root', Object(SensitiveParameterValue), 'julbert_orderin...')
+#1 C:\xampp\htdocs\jj\checkout_submit.php(9): include('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\jj\config.php on line 7
